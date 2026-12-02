@@ -22,52 +22,52 @@ url = "https://aws-nvidia-license-agreement.s3.amazonaws.com/NvidiaGridAWSUserLi
 sha512 = "915d76bc26f7b39202883b6f902ebde1194d1f3e45e6c858ee42ac48615e4b315c658ba78d24bd72a3011289c2ea888ee17089f674497f1cba58d0e0c8f37c7a"
 
 [[package.metadata.build-package.external-files]]
-url = "https://us.download.nvidia.com/tesla/580.178.04/NVIDIA-Linux-x86_64-580.178.04.run"
-sha512 = "b463dec07dab14370e3bd89d559e54e5f81d5b01be9de2bac6c700334c10a8bce2f9049b978a01a97d515d5ebb16ec4ecf02ce35979a8833a619bc6bd97084de"
+url = "https://us.download.nvidia.com/tesla/580.196.11/NVIDIA-Linux-x86_64-580.196.11.run"
+sha512 = "bb86dcf7ec6b6df530d196fd9dd688ac373158e2b56a6b36214fee297cd6775b1fe9b1275e640e17609a34ba57e886029ee5550547cbd0f186bb280fb9d24a21"
 force-upstream = true
 
 [[package.metadata.build-package.external-files]]
-url = "https://us.download.nvidia.com/tesla/580.178.04/NVIDIA-Linux-aarch64-580.178.04.run"
-sha512 = "3753150ab1fc319137431d24d38aabab9d4dcb11d988cfe7f80813f946926a181415640ac874bf28104274b305ec2d29c7806fbea945224ea97fa5b4afb2475a"
+url = "https://us.download.nvidia.com/tesla/580.196.11/NVIDIA-Linux-aarch64-580.196.11.run"
+sha512 = "6ec120b028b58afcc03c843a4eabb94ad2f57c66b105dca6b1e12f48b097a621359eeba01dbabd235cdd3f49701800428abc0348a5b7872b82a7afe6591f370f"
 force-upstream = true
 
 [[package.metadata.build-package.external-files]]
-url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/x86_64/nvidia-fabricmanager-580.178.04-1.amzn2023.x86_64.rpm"
-sha512 = "1935d2ace47e25ccae6e23b42abb35641b0da1ebb124b0f76d6966ce0010beb8fd8863019ef046b001a6d9f416687ad476f8e7bc90b7ec1707c1afae028b0135"
+url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/x86_64/nvidia-fabricmanager-580.196.11-1.amzn2023.x86_64.rpm"
+sha512 = "01899e159c31c886c56eb6b656924a9663e9a40a9b74d140734e0140e3de0cae2cb621814583a0ec4d9c0c5690828feb191c5e4067511b8297118b6357c7215e"
 force-upstream = true
 
 [[package.metadata.build-package.external-files]]
-url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/sbsa/nvidia-fabricmanager-580.178.04-1.amzn2023.aarch64.rpm"
-sha512 = "acdddc210980a450fe6722f529c0f98ca377497749d967dbfb39e91fcb6b8c95ff86fd6d1d4f963a5c10364b826167ae722c592e971b690ba21a652488cf8ef2"
+url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/sbsa/nvidia-fabricmanager-580.196.11-1.amzn2023.aarch64.rpm"
+sha512 = "97110d7054b2445f08625c7f1f33ea2b76488879ec891f3324891a65e07f044897139f79663633ed121cc2f179ef37d8a4e98a0ca5356b2c92d7a4a996765305"
 force-upstream = true
 
 [[package.metadata.build-package.external-files]]
-url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/x86_64/libnvidia-nscq-580.178.04-1.amzn2023.x86_64.rpm"
-sha512 = "132d42cac5c39659afbcd4edf51f69a2f6d93581ebd281fa1c2a471fac1c5d56602d8136341bfc28ef87baedefbc617c61f7abb63959b9c6fe417aeff87b94ab"
+url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/x86_64/libnvidia-nscq-580.196.11-1.amzn2023.x86_64.rpm"
+sha512 = "f87ab2900ace26faeb3d284155037e044bc672f950d0cd844836f1126a4c4eb228e59c48e1d3b4597a3739d619b3c4a05a9cd504edcfc5deabadf154337286ed"
 force-upstream = true
 
 [[package.metadata.build-package.external-files]]
-url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/sbsa/libnvidia-nscq-580.178.04-1.amzn2023.aarch64.rpm"
-sha512 = "3ad0e7c34b4b6fac4708c3382b3fdd76122656dc459441b583345d53df00db5bb3621b078348c3edc88cacbd55669666e9d7b1616739dacd9e9549dd4c691810"
+url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/sbsa/libnvidia-nscq-580.196.11-1.amzn2023.aarch64.rpm"
+sha512 = "6ebf3f01fb184c3aa70c0e1b3ba4cfba00c888396206cc3647b7573a4410f9e6af7653e89716971280fbcfc0cd9555192833803f4bae9deb518527c5f045bbc5"
 force-upstream = true
 
 [[package.metadata.build-package.external-files]]
-url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/x86_64/nvidia-imex-580.178.04-1.amzn2023.x86_64.rpm"
-sha512 = "89f4b38004f5d621da2b79e15f10ff46365544d418fdd1349dfa5598dd980738cf35f223953b7ce8fe061c29e64025c604696613985e72b08fef52816a3f286f"
+url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/x86_64/nvidia-imex-580.196.11-1.amzn2023.x86_64.rpm"
+sha512 = "318696d7d8126d63de37a57768a49f9daa87901c3220eb4b303b36939f53f3d562fc543be16708bb22c9f5ede68f7e0151021a68b9f7033c43cbba28818dd5a8"
 force-upstream = true
 
 [[package.metadata.build-package.external-files]]
-url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/sbsa/nvidia-imex-580.178.04-1.amzn2023.aarch64.rpm"
-sha512 = "39e50f9bbf7d65c7926305757d0b71fec1f8529690d6f42dc66029bc05fd7db7f18027f4b2284ea00905313d32e908f0c53462edd0e3dfecc0609191a718594b"
+url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/sbsa/nvidia-imex-580.196.11-1.amzn2023.aarch64.rpm"
+sha512 = "afe6ca87b4a2c6e8621b94f8036429287827053b68038d8521771cbec091e1b1983275e9e1db2da588fa5c2d158b1fa18609adcad90f6d615a911755a7aa6e59"
 force-upstream = true
 
 [[package.metadata.build-package.external-files]]
-url = "https://s3.amazonaws.com/ec2-linux-nvidia-drivers/grid-19.6/NVIDIA-Linux-x86_64-580.178.04-grid-aws.run"
-sha512 = "5ca704b562a0810b7767fd3534313f0ed69e7dad8afac1d3fba4473cbc743da2ebd86187d411fa82ce03d0e610153d2443dca7e3034f41dfc61b6caa14f56dee"
+url = "https://s3.amazonaws.com/ec2-linux-nvidia-drivers/grid-19.8/NVIDIA-Linux-x86_64-580.196.11-grid-aws.run"
+sha512 = "cb37e1a87819e58d177847c73143565c6b644775e7743b9c6ef0901b5863cd507feaecd1e4ab3531bee1b88e033d2c6275756d022ef58f6b9ec9f87a6e9fda80"
 force-upstream = true
 
 [[package.metadata.build-package.external-files]]
-url = "https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/580.178.04/COPYING"
+url = "https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/580.196.11/COPYING"
 sha512 = "f9cee68cbb12095af4b4e92d01c210461789ef41c70b64efefd6719d0b88468b7a67a3629c432d4d9304c730b5d1a942228a5bcc74a03ab1c411c77c758cd938"
 force-upstream = true
 

@@ -1,8 +1,8 @@
 %global tesla_major 580
-%global tesla_minor 178
-%global tesla_patch 04
+%global tesla_minor 196
+%global tesla_patch 11
 %global tesla_ver %{tesla_major}.%{tesla_minor}.%{tesla_patch}
-%global grid_ver grid-19.6
+%global grid_ver grid-19.8
 %global gdrcopy_ver 2.6
 # NVIDIA path macros namespaced to the "lts" branch; overlaid onto canonical paths at boot.
 %cross_nvidia_paths lts
