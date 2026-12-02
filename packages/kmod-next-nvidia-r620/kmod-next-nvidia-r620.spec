@@ -1,6 +1,6 @@
 %global driver_major 620
 %global driver_minor 70
-%global driver_patch 06
+%global driver_patch 10
 %global driver_ver %{driver_major}.%{driver_minor}.%{driver_patch}
 %global imex_ver 2.0.0.rel49
 %global fm_ver 2.0.0.rel106
