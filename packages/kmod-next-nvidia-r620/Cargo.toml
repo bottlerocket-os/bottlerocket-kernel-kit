@@ -18,13 +18,13 @@ url = "https://s3.amazonaws.com/EULA/NVidiaEULAforAWS.pdf"
 sha512 = "e1926fe99afc3ab5b2f2744fcd53b4046465aefb2793e2e06c4a19455a3fde895e00af1415ff1a5804c32e6a2ed0657e475de63da6c23a0e9c59feeef52f3f58"
 
 [[package.metadata.build-package.external-files]]
-url = "https://us.download.nvidia.com/tesla/620.70.06/NVIDIA-Linux-x86_64-620.70.06.run"
-sha512 = "3889406d2717c5492852c8e06343981ee2481a31e1247fb6c7600205941a28cde90421192d78bbd9e98082b87cc853768ac741dbca4e03ad01ff4f123a9a086d"
+url = "https://us.download.nvidia.com/tesla/620.70.10/NVIDIA-Linux-x86_64-620.70.10.run"
+sha512 = "8f4c6f7097175423bb0eb9b4a20dbf8a4001291d33b955e2d5eb176f6553ea572ab28bc7f0d02f8b8917d8582bb8ac419b1263871a1dd4534fc85faafd6a807e"
 force-upstream = true
 
 [[package.metadata.build-package.external-files]]
-url = "https://us.download.nvidia.com/tesla/620.70.06/NVIDIA-Linux-aarch64-620.70.06.run"
-sha512 = "d632804e285da73aeea76b9723c3b87ba9a0e3aa186db2f3db96558a3c71eebfa8c8d358039f54aad90f205e82952dee48c8f6d4fafd7b9aa666bcc0b3658466"
+url = "https://us.download.nvidia.com/tesla/620.70.10/NVIDIA-Linux-aarch64-620.70.10.run"
+sha512 = "4d412cc478bbd1d4a84888c08fffcc36624839d04927fe63cf7c193520c6712e7dd4384c782b1da8aa66e68d0600948ce76fcf3f4f58796299e5e04cd4939eb8"
 force-upstream = true
 
 # Fabric manager and IMEX are direct RPMs.
@@ -39,13 +39,13 @@ sha512 = "200cf6157dea9040093f5ff1deb3881933b414e88d931d3002d22f50ebc6997070b83f
 force-upstream = true
 
 [[package.metadata.build-package.external-files]]
-url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/x86_64/libnvidia-nscq-620.70.06-1.amzn2023.x86_64.rpm"
-sha512 = "c4c053a9b365600c230bd73fc37042eaa08f2987d2ee5413808f879665d31d334b19a5d6c43ea7384672dad22393afef542d904a55a218ba86d8f7ca0f740e5f"
+url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/x86_64/libnvidia-nscq-620.70.10-1.amzn2023.x86_64.rpm"
+sha512 = "e1408590dc65672f2e27e5fc2f54b542a6490a8b42ca5fb5c69ca95f161fbfc8f5defd657e0d13aa5843b42b5ca3b1111c332c7ca3b643f2e00d26cd1a9d74be"
 force-upstream = true
 
 [[package.metadata.build-package.external-files]]
-url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/sbsa/libnvidia-nscq-620.70.06-1.amzn2023.aarch64.rpm"
-sha512 = "d4a1ff79e56025b84716d09bc0e2b12f4b955c7dfe4b7c4a2ad54d0daedf9191f9ae6329d4dc406cf7cdf254e50eca91fdbae66da32db87cac3d622ef60df7a8"
+url = "https://developer.download.nvidia.com/compute/cuda/repos/amzn2023/sbsa/libnvidia-nscq-620.70.10-1.amzn2023.aarch64.rpm"
+sha512 = "9d8f214c92fd920736391defa29deddee36107d7b0b8170f785b0bc971ccf96917061db0d2bbcde4cd9ecfe940f1d86a7e3f66f51bf7a34bcc54b6c95ceeba96"
 force-upstream = true
 
 [[package.metadata.build-package.external-files]]
@@ -59,7 +59,7 @@ sha512 = "ec90cb434b91d1105fb6b7a4ae5bc845f44566f085f2d7994405a71b70736ad8c58a12
 force-upstream = true
 
 [[package.metadata.build-package.external-files]]
-url = "https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/620.70.06/COPYING"
+url = "https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/620.70.10/COPYING"
 sha512 = "f9cee68cbb12095af4b4e92d01c210461789ef41c70b64efefd6719d0b88468b7a67a3629c432d4d9304c730b5d1a942228a5bcc74a03ab1c411c77c758cd938"
 force-upstream = true
 
