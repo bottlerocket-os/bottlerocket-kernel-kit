@@ -1,3 +1,13 @@
+# v9.8.2 (2026-12-03)
+
+## OS Changes
+
+* Update r580 NVIDIA driver from 580.178.04 to 580.196.11 ([#644])
+* Update r595 NVIDIA driver from 595.91.07 to 595.112.13 ([#644])
+* Update r620 NVIDIA driver from 620.70.06 to 620.70.10 ([#644])
+
+[#644]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/644
+
 # v9.8.1 (2026-11-27)
 
 ## OS Changes
