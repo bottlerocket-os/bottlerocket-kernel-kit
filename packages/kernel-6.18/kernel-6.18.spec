@@ -10,13 +10,13 @@
 %global host_arch %(uname -m)
 
 Name: %{_cross_os}kernel-%{kmajor}
-Version: 6.18.62
+Version: 6.18.65
 Release: 1%{?dist}
 Summary: The Linux kernel
 License: GPL-2.0 WITH Linux-syscall-note
 URL: https://www.kernel.org/
 # Use latest-kernel-srpm-url.sh to get this.
-Source0: https://cdn.amazonlinux.com/al2023/blobstore/40a1e9eb6686aea458ba79bca71ed75a3ec493fba408fe46c4dbe3b87b64892f/kernel6.18-6.18.62-127.181.amzn2023.src.rpm
+Source0: https://cdn.amazonlinux.com/al2023/blobstore/f0d664a439b7d9935e426af706cbbe18332938d230851b06a9797172df6c5fa6/kernel6.18-6.18.65-130.183.amzn2023.src.rpm
 Source1: gpgkey-B21C50FA44A99720EAA72F7FE951904AD832C631.asc
 
 # Fully generated kernel configurations used for validation.
@@ -86,10 +86,6 @@ Patch1005: 1005-drm-simpledrm-Select-prerequisites-for-gpu-drivers.patch
 Patch1006: 1006-Revert-selinux-recheck-intermediate-backing-files-on-mprotect.patch
 Patch1007: 1007-Revert-selinux-preserve-user-SID-across-nested-backing.patch
 Patch1008: 1008-Revert-selinux-fix-overlayfs-mmap-and-mprotect-acces.patch
-
-# Add __u128 to tools/include/linux/types.h so kernel host-tool builds
-# work with kernel-headers >= 7.3 on aarch64 hosts.
-Patch1009: 1009-tools-linux-types.h-Add-128-bit-integer-types-for-ar.patch
 
 BuildRequires: bc
 BuildRequires: elfutils-devel
