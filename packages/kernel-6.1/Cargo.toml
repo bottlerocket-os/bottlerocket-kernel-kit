@@ -13,8 +13,8 @@ path = "../packages.rs"
 
 [[package.metadata.build-package.external-files]]
 # Use latest-kernel-srpm-url.sh to get this.
-url = "https://cdn.amazonlinux.com/al2023/blobstore/b1f835cd3cb59e54de4798497fada99f47cc7b6bfeab28c569d7fffa04a54fee/kernel-6.1.190-237.446.amzn2023.src.rpm"
-sha512 = "f2356d8b0618d0bd4165bdf00377dd61a0af8aa6b33251152ec4f6cdf46f7b029fb95348870afb122c0fee4c32c0b043037f2e9b457fb3da97011ff0e7ec2fb4"
+url = "https://cdn.amazonlinux.com/al2023/blobstore/8c9480ac47868a9c50a2c0bf6362fabdbd9787eb8677e5385c5efcfc6374242a/kernel-6.1.192-240.417.amzn2023.src.rpm"
+sha512 = "9e7f60241f3c914f6c5b0b09c09113d96d86d801446cd1bc7432f6e935a5472aae05eb3c0ee76af658f79e272931e8bc98abf00c24132aa8969998f0606f5b2c"
 force-upstream = true
 
 [[package.metadata.build-package.external-files]]
