@@ -14,8 +14,8 @@ module-signing = true
 releases-url = "https://github.com/amzn/amzn-drivers/releases"
 
 [[package.metadata.build-package.external-files]]
-url = "https://efa-installer.amazonaws.com/aws-efa-installer-1.51.0.tar.gz"
-sha512 = "6d948dbdaacba28a5bb7b8f332d22005aed154c0e5f5a3b1b54c20ac487d6865798d9cb3609b7cc54a305e3368bb0c7d8d8119292e67390300220ed3c52ad935"
+url = "https://efa-installer.amazonaws.com/aws-efa-installer-1.52.0.tar.gz"
+sha512 = "011fedb607274990b142c709c2b7f32cfbf7a7b28f3e1110610dfedf74f438de73cbe2834db1068e5b01cfb6bd8789e6917e2375b51157ff63c529b9a33e17fc"
 
 [[package.metadata.build-package.external-files]]
 # The installer doesn't ship with the COPYING file

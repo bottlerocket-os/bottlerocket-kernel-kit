@@ -1,11 +1,11 @@
-%global efa_installer_ver 1.51.0
+%global efa_installer_ver 1.52.0
 %global kernel_sources %{_cross_usrsrc}/kernels/next
 %define _kernel_version %(cat %{kernel_sources}/include/config/kernel.release)
 %global _cross_kmoddir %{_cross_libdir}/modules/%{_kernel_version}
 %global _ko ko
 
 Name: %{_cross_os}kmod-next-efa
-Version: 3.3.1
+Version: 3.4.0
 Release: 1%{?dist}
 Summary: EFA driver for kernel-next
 License: MIT AND GPL-2.0-only AND (GPL-2.0-only OR BSD-2-Clause) AND (GPL-2.0 OR Linux-OpenIB) AND (((GPL-2.0 WITH Linux-syscall-note) OR BSD-2-Clause))
