@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-8bd3vw7amdlf"
+title = "kernel CVE-2026-99711"
+cve = "CVE-2026-99711"
+severity = "low"
+description = "In the Linux kernel, the following vulnerability has been resolved: KVM: nVMX: Process each host MSR entry at most once when unwinding failed VM-Entry"
+
+[[advisory.products]]
+package-name = "kernel-6.18"
+patched-version = "6.18.65"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["x86_64", "aarch64"]
+version = "9.8.3"

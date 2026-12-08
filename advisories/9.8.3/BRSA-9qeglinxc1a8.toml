@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-9qeglinxc1a8"
+title = "kernel CVE-2026-99587"
+cve = "CVE-2026-99587"
+severity = "moderate"
+description = "In the Linux kernel, the following vulnerability has been resolved: ata: libata-scsi: reject data-in commands with a data-out buffer"
+
+[[advisory.products]]
+package-name = "kernel-6.18"
+patched-version = "6.18.65"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["aarch64", "x86_64"]
+version = "9.8.3"

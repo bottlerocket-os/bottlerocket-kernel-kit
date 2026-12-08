@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-ab8fog1mqur8"
+title = "kernel CVE-2026-139241"
+cve = "CVE-2026-139241"
+severity = "moderate"
+description = "In the Linux kernel, the following vulnerability has been resolved: team: reject CAN, IEEE 802.15.4 and 6LoWPAN devices in team_port_add"
+
+[[advisory.products]]
+package-name = "kernel-6.18"
+patched-version = "6.18.65"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["x86_64", "aarch64"]
+version = "9.8.3"

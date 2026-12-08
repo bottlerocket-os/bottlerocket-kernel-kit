@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-xx2wkuuw34d6"
+title = "kernel CVE-2026-99152"
+cve = "CVE-2026-99152"
+severity = "high"
+description = "In the Linux kernel, the following vulnerability has been resolved: scsi: libiscsi: Validate the task named by a management response"
+
+[[advisory.products]]
+package-name = "kernel-6.1"
+patched-version = "6.1.192"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["aarch64", "x86_64"]
+version = "9.8.3"

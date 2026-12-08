@@ -1,0 +1,22 @@
+[advisory]
+id = "BRSA-4qc4o3fopuni"
+title = "kernel CVE-2026-99371"
+cve = "CVE-2026-99371"
+severity = "moderate"
+description = "In the Linux kernel, the following vulnerability has been resolved: nfsd: clear XDR padding in GETXATTR replies"
+
+[[advisory.products]]
+package-name = "kernel-6.1"
+patched-version = "6.1.192"
+patched-epoch = "0"
+
+[[advisory.products]]
+package-name = "kernel-6.12"
+patched-version = "6.12.116"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["aarch64", "x86_64"]
+version = "9.8.3"

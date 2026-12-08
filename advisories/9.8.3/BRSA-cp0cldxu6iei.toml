@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-cp0cldxu6iei"
+title = "kernel CVE-2026-89682"
+cve = "CVE-2026-89682"
+severity = "moderate"
+description = "In the Linux kernel, the following vulnerability has been resolved: nfsd: fix fcache_disposal UAF by inlining dispose state into nfsd_net nfsd_file_dispose_list_delayed() defers fput() to nfsd service threads"
+
+[[advisory.products]]
+package-name = "kernel-6.1"
+patched-version = "6.1.192"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["x86_64", "aarch64"]
+version = "9.8.3"

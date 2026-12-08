@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-vtaki39yis7w"
+title = "kernel CVE-2026-97479"
+cve = "CVE-2026-97479"
+severity = "low"
+description = "In the Linux kernel, the following vulnerability has been resolved: driver core: Avoid warning when removing a device while its supplier is unbinding"
+
+[[advisory.products]]
+package-name = "kernel-6.1"
+patched-version = "6.1.192"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["x86_64", "aarch64"]
+version = "9.8.3"

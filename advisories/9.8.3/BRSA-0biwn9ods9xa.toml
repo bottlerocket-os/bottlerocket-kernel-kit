@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-0biwn9ods9xa"
+title = "kernel CVE-2026-99893"
+cve = "CVE-2026-99893"
+severity = "high"
+description = "In the Linux kernel, the following vulnerability has been resolved: ceph: clamp MDS reply result code to the errno range"
+
+[[advisory.products]]
+package-name = "kernel-6.18"
+patched-version = "6.18.65"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["aarch64", "x86_64"]
+version = "9.8.3"

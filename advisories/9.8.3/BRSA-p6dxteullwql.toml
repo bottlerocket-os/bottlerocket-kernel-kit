@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-p6dxteullwql"
+title = "kernel CVE-2026-97559"
+cve = "CVE-2026-97559"
+severity = "low"
+description = "In the Linux kernel, the following vulnerability has been resolved: smb: client: fail DACL rewrite when the new DACL exceeds 64K"
+
+[[advisory.products]]
+package-name = "kernel-6.1"
+patched-version = "6.1.192"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["x86_64", "aarch64"]
+version = "9.8.3"

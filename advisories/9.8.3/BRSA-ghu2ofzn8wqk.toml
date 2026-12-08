@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-ghu2ofzn8wqk"
+title = "kernel CVE-2026-93150"
+cve = "CVE-2026-93150"
+severity = "low"
+description = "In the Linux kernel, the following vulnerability has been resolved: cgroup/cpuset: Make nr_deadline_tasks an atomic_t"
+
+[[advisory.products]]
+package-name = "kernel-6.1"
+patched-version = "6.1.192"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["aarch64", "x86_64"]
+version = "9.8.3"

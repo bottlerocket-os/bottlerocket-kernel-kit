@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-gqxzuiigby5k"
+title = "kernel CVE-2026-97901"
+cve = "CVE-2026-97901"
+severity = "moderate"
+description = "In the Linux kernel, the following vulnerability has been resolved: genetlink: pin family module during policy dump"
+
+[[advisory.products]]
+package-name = "kernel-6.1"
+patched-version = "6.1.192"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["x86_64", "aarch64"]
+version = "9.8.3"

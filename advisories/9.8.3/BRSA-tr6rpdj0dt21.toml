@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-tr6rpdj0dt21"
+title = "kernel CVE-2026-99312"
+cve = "CVE-2026-99312"
+severity = "high"
+description = "In the Linux kernel, the following vulnerability has been resolved: KVM: x86: Unconditionally reset MMU context when emulating INIT"
+
+[[advisory.products]]
+package-name = "kernel-6.18"
+patched-version = "6.18.65"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["x86_64", "aarch64"]
+version = "9.8.3"

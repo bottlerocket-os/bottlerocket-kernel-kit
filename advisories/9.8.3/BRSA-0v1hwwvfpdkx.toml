@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-0v1hwwvfpdkx"
+title = "kernel CVE-2026-99600"
+cve = "CVE-2026-99600"
+severity = "moderate"
+description = "In the Linux kernel, the following vulnerability has been resolved: udf: fix preallocation discarding before an empty allocation extent"
+
+[[advisory.products]]
+package-name = "kernel-6.18"
+patched-version = "6.18.65"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["x86_64", "aarch64"]
+version = "9.8.3"

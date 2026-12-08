@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-3krec2jw63e9"
+title = "kernel CVE-2026-99950"
+cve = "CVE-2026-99950"
+severity = "moderate"
+description = "In the Linux kernel, the following vulnerability has been resolved: ucount: take the rlimit reference before checking the limit"
+
+[[advisory.products]]
+package-name = "kernel-6.18"
+patched-version = "6.18.65"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["aarch64", "x86_64"]
+version = "9.8.3"

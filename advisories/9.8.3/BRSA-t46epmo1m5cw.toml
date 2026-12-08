@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-t46epmo1m5cw"
+title = "kernel CVE-2026-89647"
+cve = "CVE-2026-89647"
+severity = "moderate"
+description = "In the Linux kernel, the following vulnerability has been resolved: ceph: do not repeat ceph_trim_dentries() if no progress possible"
+
+[[advisory.products]]
+package-name = "kernel-6.1"
+patched-version = "6.1.192"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["aarch64", "x86_64"]
+version = "9.8.3"

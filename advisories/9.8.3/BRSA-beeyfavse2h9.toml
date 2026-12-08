@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-beeyfavse2h9"
+title = "kernel CVE-2026-99710"
+cve = "CVE-2026-99710"
+severity = "moderate"
+description = "In the Linux kernel, the following vulnerability has been resolved: KVM: x86/mmu: Cap number of parent PTEs per SP at 1000 (the arbitrary rmap limit)"
+
+[[advisory.products]]
+package-name = "kernel-6.18"
+patched-version = "6.18.65"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["x86_64", "aarch64"]
+version = "9.8.3"
