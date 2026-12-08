@@ -52,6 +52,8 @@ Patch1005: 1005-drm-simpledrm-Select-prerequisites-for-gpu-drivers.patch
 Patch1006: 1006-Revert-selinux-recheck-intermediate-backing-files-on-mprotect.patch
 Patch1007: 1007-Revert-selinux-preserve-user-SID-across-nested-backing.patch
 Patch1008: 1008-Revert-selinux-fix-overlayfs-mmap-and-mprotect-acces.patch
+# Skip the Nitro Enclaves CMA pool when the AWSNitroEnclaves EFI table is absent.
+Patch1009: 1009-nitro_enclaves-skip-CMA-reservation-without-the-EFI-.patch
 
 BuildRequires: bc
 BuildRequires: elfutils-devel
