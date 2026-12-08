@@ -3,7 +3,7 @@ description: "Performs setup for caching and other common needs."
 runs:
   using: "composite"
   steps:
-    - run: sudo apt -y install build-essential openssl libssl-dev pkg-config liblz4-tool clang
+    - run: sudo apt -y install build-essential openssl libssl-dev pkg-config lz4 clang
       shell: bash
     - uses: actions/cache/restore@d4323d4df104b026a6aa633fdb11d772146be0bf
       # Restore most recent cache if available.
