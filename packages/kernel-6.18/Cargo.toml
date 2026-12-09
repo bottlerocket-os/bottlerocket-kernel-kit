@@ -26,8 +26,8 @@ sha512 = "ba2234e3aa8f5fb15a36304d811043abbed27e79bbd34bf2e0789f2f9a72d8f4c25c70
 
 [[package.metadata.build-package.external-files]]
 # Use latest-neuron-srpm-url.sh to get this.
-url = "https://yum.repos.neuron.amazonaws.com/aws-neuronx-dkms-2.31.7.0.noarch.rpm"
-sha512 = "980afb0ffe077ec37d22a22dc209de50a8224ff0796bb2f1c6470c01bd422eb43901c257ba41984f0003c9292922081b13618d3267a2ef8a6576455dba20e0bd"
+url = "https://yum.repos.neuron.amazonaws.com/aws-neuronx-dkms-2.32.6.0.noarch.rpm"
+sha512 = "62da4fecc7167822607b1939e98404307c7fe2252cdc58a16a7860aed743a5b0c5e138099df5aad06f483e65a70593ef49410931af5b800b321f65461602a4af"
 
 [[package.metadata.build-package.external-files]]
 # Neuron driver 2.x.7372.0

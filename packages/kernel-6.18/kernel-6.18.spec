@@ -4,7 +4,7 @@
 %global kmajor 6.18
 # Location where kernel-6.18-shared-configs installs the base config fragments.
 %global kernel_configdir %{_cross_datadir}/bottlerocket/kernel-configs
-%global neuron_ver 2.31.7
+%global neuron_ver 2.32.6
 %global neuron_inf1_ver 2.24.13
 
 %global host_arch %(uname -m)
