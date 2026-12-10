@@ -12,7 +12,7 @@ Summary: The Linux kernel
 License: GPL-2.0 WITH Linux-syscall-note
 URL: https://www.kernel.org/
 # Use latest-kernel-srpm-url.sh to get this.
-Source0: https://cdn.amazonlinux.com/al2023/blobstore/ad262ebb607dc95dfaa970b7950c17d2d8a42970378a6b9a24f9c5ab1508a846/kernel6.12-6.12.120-145.218.amzn2023.src.rpm
+Source0: https://cdn.amazonlinux.com/al2023/blobstore/d077599a1faf5864cccb042d302efc054498d8d1d29915600800848da647c0ac/kernel6.12-6.12.120-145.219.amzn2023.src.rpm
 Source1: gpgkey-B21C50FA44A99720EAA72F7FE951904AD832C631.asc
 
 # Custom Bottlerocket kernel configurations.
