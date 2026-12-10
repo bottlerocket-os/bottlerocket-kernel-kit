@@ -1,3 +1,18 @@
+# v9.8.4 (2026-12-09)
+
+## OS Changes
+
+* Update kernel from 6.1.192-240.417 to 6.1.193-244.420 ([#655])
+* Update kernel from 6.12.116-143.222 to 6.12.120-145.218 ([#656])
+* Update kernel from 6.18.65-130.183 to 6.18.65-133.194 ([#658])
+* Update Neuron driver from 2.31.7 to 2.32.6 for kernel 6.1, 6.12 and 6.18 ([#654])
+* Update EFA installer from 1.51.0 to 1.52.0 and driver from 3.3.1 to 3.4.0 for kernel 6.1, 6.12, 6.18 and kernel-next ([#654])
+
+[#654]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/654
+[#655]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/655
+[#656]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/656
+[#658]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/658
+
 # v9.8.3 (2026-12-07)
 
 ## OS Changes
