@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-g1ras1qow7sk"
+title = "kernel CVE-2026-139542"
+cve = "CVE-2026-139542"
+severity = "moderate"
+description = "In the Linux kernel, the following vulnerability has been resolved: md: take reconfig_mutex when enabling PPL on an inactive array"
+
+[[advisory.products]]
+package-name = "kernel-6.18"
+patched-version = "6.18.65"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["aarch64", "x86_64"]
+version = "9.8.3"

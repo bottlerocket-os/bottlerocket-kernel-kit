@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-t2o815t2jtbd"
+title = "kernel CVE-2026-139125"
+cve = "CVE-2026-139125"
+severity = "low"
+description = "In the Linux kernel, the following vulnerability has been resolved: blk-mq: keep sharing tags fairly after a queue update"
+
+[[advisory.products]]
+package-name = "kernel-6.18"
+patched-version = "6.18.65"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["aarch64", "x86_64"]
+version = "9.8.3"

@@ -1,0 +1,22 @@
+[advisory]
+id = "BRSA-el2hwitnwwlt"
+title = "kernel CVE-2026-99366"
+cve = "CVE-2026-99366"
+severity = "high"
+description = "A flaw was found in the Linux kernel's Network File System daemon (nfsd). Due to improper synchronization when replaying cached replies, the server fails to properly track session slot ownership, allowing concurrent replays to access the same slot simultaneously. A remote client can exploit this flaw by sending conflicting replay requests, potentially leading to a kernel crash and Denial of Service (DoS) or memory corruption."
+
+[[advisory.products]]
+package-name = "kernel-6.1"
+patched-version = "6.1.192"
+patched-epoch = "0"
+
+[[advisory.products]]
+package-name = "kernel-6.12"
+patched-version = "6.12.116"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["aarch64", "x86_64"]
+version = "9.8.3"

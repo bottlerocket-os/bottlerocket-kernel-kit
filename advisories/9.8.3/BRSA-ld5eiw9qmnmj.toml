@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-ld5eiw9qmnmj"
+title = "kernel CVE-2026-98716"
+cve = "CVE-2026-98716"
+severity = "low"
+description = "In the Linux kernel, the following vulnerability has been resolved: KVM: SVM: Use the active VMCB's MSR bitmap when checking if MSR is intercepted"
+
+[[advisory.products]]
+package-name = "kernel-6.1"
+patched-version = "6.1.192"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["x86_64", "aarch64"]
+version = "9.8.3"

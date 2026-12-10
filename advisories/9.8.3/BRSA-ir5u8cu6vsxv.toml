@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-ir5u8cu6vsxv"
+title = "kernel CVE-2026-99863"
+cve = "CVE-2026-99863"
+severity = "moderate"
+description = "In the Linux kernel, the following vulnerability has been resolved: fs/ntfs3: bound CreateAttribute asize against record_size in do_action"
+
+[[advisory.products]]
+package-name = "kernel-6.18"
+patched-version = "6.18.65"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["x86_64", "aarch64"]
+version = "9.8.3"

@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-klmqkna4csem"
+title = "kernel CVE-2026-99897"
+cve = "CVE-2026-99897"
+severity = "low"
+description = "In the Linux kernel, the following vulnerability has been resolved: ceph: Fix mds session leak in __open_export_target_session()"
+
+[[advisory.products]]
+package-name = "kernel-6.18"
+patched-version = "6.18.65"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["x86_64", "aarch64"]
+version = "9.8.3"

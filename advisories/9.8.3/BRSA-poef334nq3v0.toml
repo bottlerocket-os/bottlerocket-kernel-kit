@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-poef334nq3v0"
+title = "kernel CVE-2026-89537"
+cve = "CVE-2026-89537"
+severity = "moderate"
+description = "In the Linux kernel, the following vulnerability has been resolved: SUNRPC: Reject short RFC 4121 MIC tokens in gss_krb5_verify_mic_v2"
+
+[[advisory.products]]
+package-name = "kernel-6.1"
+patched-version = "6.1.192"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["x86_64", "aarch64"]
+version = "9.8.3"

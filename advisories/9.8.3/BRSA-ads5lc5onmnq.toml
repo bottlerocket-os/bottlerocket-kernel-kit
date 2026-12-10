@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-ads5lc5onmnq"
+title = "kernel CVE-2026-90149"
+cve = "CVE-2026-90149"
+severity = "moderate"
+description = "In the Linux kernel, the following vulnerability has been resolved: NFSv4/flexfiles: fix NULL dereference for NFSv4.0 data servers"
+
+[[advisory.products]]
+package-name = "kernel-6.1"
+patched-version = "6.1.192"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["x86_64", "aarch64"]
+version = "9.8.3"

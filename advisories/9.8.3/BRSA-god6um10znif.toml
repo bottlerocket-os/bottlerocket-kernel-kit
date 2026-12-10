@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-god6um10znif"
+title = "kernel CVE-2026-98772"
+cve = "CVE-2026-98772"
+severity = "moderate"
+description = "In the Linux kernel, the following vulnerability has been resolved: USB: serial: fix port tear down use-after-free"
+
+[[advisory.products]]
+package-name = "kernel-6.1"
+patched-version = "6.1.192"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["x86_64", "aarch64"]
+version = "9.8.3"

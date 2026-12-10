@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-dym2ysxdvkpz"
+title = "kernel CVE-2026-139801"
+cve = "CVE-2026-139801"
+severity = "high"
+description = "In the Linux kernel, the following vulnerability has been resolved: KVM: nSVM: Check validity of vmcs01 save area copied from SMRAM on RSM"
+
+[[advisory.products]]
+package-name = "kernel-6.18"
+patched-version = "6.18.65"
+patched-epoch = "0"
+
+[updateinfo]
+author = "agarrcia"
+issue-date = 2026-12-08T01:34:45Z
+arches = ["aarch64", "x86_64"]
+version = "9.8.3"
