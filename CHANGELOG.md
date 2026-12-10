@@ -1,3 +1,15 @@
+# v9.8.5 (2026-12-10)
+
+## OS Changes
+
+* Update kernel from 6.1.193-244.420 to 6.1.193-244.421 ([#661])
+* Update kernel from 6.12.120-145.218 to 6.12.120-145.219 ([#660])
+* Update kernel from 6.18.65-133.194 to 6.18.65-133.195 ([#662])
+
+[#660]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/660
+[#661]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/661
+[#662]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/662
+
 # v9.8.4 (2026-12-09)
 
 ## OS Changes
