@@ -6,13 +6,13 @@
 %global neuron_inf1_ver 2.24.13
 
 Name: %{_cross_os}kernel-%{kmajor}
-Version: 6.12.116
+Version: 6.12.120
 Release: 1%{?dist}
 Summary: The Linux kernel
 License: GPL-2.0 WITH Linux-syscall-note
 URL: https://www.kernel.org/
 # Use latest-kernel-srpm-url.sh to get this.
-Source0: https://cdn.amazonlinux.com/al2023/blobstore/f6ba5dace7d5437313dc83ce001e001297bcb83a821b3f48c4efd6fe6f96660d/kernel6.12-6.12.116-143.222.amzn2023.src.rpm
+Source0: https://cdn.amazonlinux.com/al2023/blobstore/ad262ebb607dc95dfaa970b7950c17d2d8a42970378a6b9a24f9c5ab1508a846/kernel6.12-6.12.120-145.218.amzn2023.src.rpm
 Source1: gpgkey-B21C50FA44A99720EAA72F7FE951904AD832C631.asc
 
 # Custom Bottlerocket kernel configurations.
@@ -78,10 +78,6 @@ Patch1008: 1008-Revert-selinux-recheck-intermediate-backing-files-on.patch
 Patch1009: 1009-Revert-selinux-preserve-user-SID-across-nested-backi.patch
 Patch1010: 1010-Revert-selinux-fix-incorrect-execmem-checks-on-overl.patch
 Patch1011: 1011-Revert-selinux-fix-overlayfs-mmap-and-mprotect-acces.patch
-
-# Add __u128 to tools/include/linux/types.h so kernel host-tool builds
-# work with kernel-headers >= 7.3 on aarch64 hosts.
-Patch1012: 1012-tools-linux-types.h-Add-128-bit-integer-types-for-ar.patch
 
 BuildRequires: bc
 BuildRequires: elfutils-devel
@@ -915,7 +911,7 @@ install -p -m 0644 %{S:422} %{S:424} %{buildroot}%{_cross_unitdir}
 %{_cross_kmoddir}/kernel/drivers/net/phy/fixed_phy.%{_ko}
 %{_cross_kmoddir}/kernel/drivers/net/phy/libphy.%{_ko}
 %{_cross_kmoddir}/kernel/drivers/net/phy/mdio_devres.%{_ko}
-%{_cross_kmoddir}/kernel/drivers/net/phy/realtek.%{_ko}
+%{_cross_kmoddir}/kernel/drivers/net/phy/realtek/realtek.%{_ko}
 %{_cross_kmoddir}/kernel/drivers/net/tap.%{_ko}
 %{_cross_kmoddir}/kernel/drivers/net/team/team.%{_ko}
 %{_cross_kmoddir}/kernel/drivers/net/team/team_mode_activebackup.%{_ko}
