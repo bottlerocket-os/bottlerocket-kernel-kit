@@ -13,27 +13,27 @@ hosts effectively already run with this or a larger value, since systemd
 has been making sure it is set to at least 512 since 2015.
 
 Signed-off-by: Markus Boehme <markubo@amazon.com>
+Signed-off-by: Shikha Vyaghra <vyaghras@amazon.com>
 ---
  Documentation/networking/ip-sysctl.rst | 2 +-
  net/unix/af_unix.c                     | 2 +-
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
-index e7b3fa7bb..f20837a92 100644
+index bc41d23a3..d55072ffc 100644
 --- a/Documentation/networking/ip-sysctl.rst
 +++ b/Documentation/networking/ip-sysctl.rst
-@@ -3038,5 +3038,5 @@ ecn_enable - BOOLEAN
- max_dgram_qlen - INTEGER
- 	The maximum length of dgram socket receive queue
+@@ -3304,4 +3304,4 @@ max_dgram_qlen - INTEGER
+ 
+ 	Possible values: 0 - INT_MAX
  
 -	Default: 10
 +	Default: 512
- 
 diff --git a/net/unix/af_unix.c b/net/unix/af_unix.c
-index f0c2293f1..3962a66c5 100644
+index 6084aa8b6..3a51a179f 100644
 --- a/net/unix/af_unix.c
 +++ b/net/unix/af_unix.c
-@@ -3600,7 +3600,7 @@ static int __net_init unix_net_init(struct net *net)
+@@ -3692,7 +3692,7 @@ static int __net_init unix_net_init(struct net *net)
  {
  	int i;
  
@@ -43,5 +43,5 @@ index f0c2293f1..3962a66c5 100644
  		goto out;
  
 -- 
-2.40.0
+2.50.1
 
