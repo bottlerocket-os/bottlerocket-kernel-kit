@@ -14,8 +14,8 @@ path = "../packages.rs"
 [[package.metadata.build-package.external-files]]
 # Use latest-kernel-srpm-url.sh in packages/kernel-6.18 to get this. Keep this
 # in sync with packages/kernel-6.18 so both kernels come from the same source.
-url = "https://cdn.amazonlinux.com/al2023/blobstore/b74f3dfbb014cd74eefbacaf2a3ff557956bf1a8a37ec1b7a7e30a04f13a40cc/kernel6.18-6.18.65-133.194.amzn2023.src.rpm"
-sha512 = "784c1276b79acb31523c4f1c7a23b6219b5b57a9c6ec68fb1e5e2c67d6c933a850ff62b97113ac9d8f83163f7f109b9bb5d5b3c944a57cd0f03d0bfff9eb02b6"
+url = "https://cdn.amazonlinux.com/al2023/blobstore/19eb158edf543536a18bc92ec736268d79a849c8dea5273554e21678dbefcb4b/kernel6.18-6.18.65-133.195.amzn2023.src.rpm"
+sha512 = "6eaccc00f47bad16dcf236eeb53a6d798e530e951b0fec60190fdb634fe19ce0542a27d1111e8eef01d4c4057362d50affab79931a2c338429e0babe8e62aa57"
 force-upstream = true
 
 [build-dependencies]
