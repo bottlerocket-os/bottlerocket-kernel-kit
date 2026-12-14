@@ -1,0 +1,17 @@
+[advisory]
+id = "BRSA-noqpdalyedpg"
+title = "kernel CVE-2026-97565"
+cve = "CVE-2026-97565"
+severity = "moderate"
+description = "In the Linux kernel, the following vulnerability has been resolved: smb: client: reject short READ responses in CIFSSMBRead()"
+
+[[advisory.products]]
+package-name = "kernel-6.12"
+patched-version = "6.12.120"
+patched-epoch = "0"
+
+[updateinfo]
+author = "vyaghras"
+issue-date = 2026-12-10T03:08:21Z
+arches = ["aarch64", "x86_64"]
+version = "9.8.4"
