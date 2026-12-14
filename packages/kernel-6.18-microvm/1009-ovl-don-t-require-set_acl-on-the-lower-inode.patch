@@ -1,0 +1,46 @@
+From 9651ee82230b9c68fc2adfb99cc8a35e7b8e6ba9 Mon Sep 17 00:00:00 2001
+From: Todd Neal <tnealt@amazon.com>
+Date: Fri, 11 Dec 2026 02:16:10 +0000
+Subject: [PATCH] ovl: don't require ->set_acl() on the lower inode
+
+ovl_set_acl() checks the real inode for ->set_acl() before copying
+up.  For a file that has not been copied up yet, the real inode is the
+lower inode, so setting an ACL fails with -EOPNOTSUPP when the lower
+fs can read ACLs but not write them (e.g. erofs), even though the ACL
+is only ever written to the upper inode after copy-up.
+
+Only check ->set_acl() on the upper inode if there is one.  Upper fs
+ACL support is already checked through IS_POSIXACL() on the workdir,
+and vfs_set_acl() on the upper inode still fails if the copied-up
+inode lacks ->set_acl().
+
+Signed-off-by: Todd Neal <tnealt@amazon.com>
+---
+ fs/overlayfs/inode.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
+index 1cc1b60fc70f..54a033ece59c 100644
+--- a/fs/overlayfs/inode.c
++++ b/fs/overlayfs/inode.c
+@@ -538,11 +538,15 @@ int ovl_set_acl(struct mnt_idmap *idmap, struct dentry *dentry,
+ 	int err;
+ 	struct inode *inode = d_inode(dentry);
+ 	struct dentry *workdir = ovl_workdir(dentry);
+-	struct inode *realinode = ovl_inode_real(inode);
++	struct inode *upperinode = ovl_inode_upper(inode);
+ 
+ 	if (!IS_POSIXACL(d_inode(workdir)))
+ 		return -EOPNOTSUPP;
+-	if (!realinode->i_op->set_acl)
++	/*
++	 * The ACL is always set on the upper inode, so a lower inode without
++	 * ->set_acl() (e.g. on a read-only fs) must not prevent copy-up.
++	 */
++	if (upperinode && !upperinode->i_op->set_acl)
+ 		return -EOPNOTSUPP;
+ 	if (type == ACL_TYPE_DEFAULT && !S_ISDIR(inode->i_mode))
+ 		return acl ? -EACCES : 0;
+-- 
+2.50.1
+
