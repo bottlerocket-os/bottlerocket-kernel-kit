@@ -31,7 +31,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     name: "Check Config ${{ matrix.arch }}"
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # 7.0.1
       - run: make full-config
       - name: Fail if configs changed
         run: |
