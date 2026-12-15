@@ -1,3 +1,19 @@
+# v9.9.0 (2026-12-14)
+
+## OS Changes
+* Add `nvidia-r620` driver for kernel-6.18 ([#636])
+* Patch overlayfs to not block on ACL check when copying an inode to upper fs. ([#665]) - Thanks @tzneal!
+* Bump `nvlsm` to 2025.12.211 ([#636])
+
+## Build Changes
+* Update the Bottlerocket SDK to `v0.84.0` ([#669])
+* Update Twoliter to `v0.28.0` ([#668])
+
+[#636]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/636
+[#665]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/665
+[#668]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/668
+[#669]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/669
+
 # v9.8.5 (2026-12-10)
 
 ## OS Changes
