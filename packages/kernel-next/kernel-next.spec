@@ -2,17 +2,17 @@
 %global __strip /bin/true
 %global kmajor next
 
-%global al_kernel_ver kernel7.2
+%global al_kernel_ver kernel7.3
 %global host_arch %(uname -m)
 
 Name: %{_cross_os}kernel-%{kmajor}
-Version: 7.2.13
+Version: 7.3.5
 Release: 1%{?dist}
 Summary: The Linux kernel, with 64K pages on aarch64
 License: GPL-2.0 WITH Linux-syscall-note
 URL: https://www.kernel.org/
 # Use latest-kernel-srpm-url.sh to get this.
-Source0: https://cdn-al2027.amazonlinux.com/blobstore/ac703f4a3960f4ec0af0d0b453da6bc8cf278c42cb9d514362c3fdc42196cc1a/kernel7.2-7.2.13-18.154.amzn2027.src.rpm
+Source0: https://cdn-al2027.amazonlinux.com/blobstore/89f3d7eede67bb64c88488f2445770547ac4d508cd9f6af3ef9f566bca11b589/kernel7.3-7.3.5-22.176.amzn2027.src.rpm
 Source1: gpgkey-37CE7C3833E5A33C4A1E4B0D5408EAA4B1E92E3D.asc
 
 # Custom Bottlerocket kernel configurations.
@@ -45,12 +45,6 @@ Patch1005: 1005-drm-simpledrm-Select-prerequisites-for-gpu-drivers.patch
 # Revert the SELinux overlayfs mmap and mprotect checks. They deny execmem to
 # workloads on overlayfs.
 Patch1006: 1006-Revert-selinux-fix-overlayfs-mmap-and-mprotect-acces.patch
-# Initialize modname and offset in the ftrace print_rec(). Linux 7.2.14 has the
-# fix. Remove this patch when the SRPM is based on 7.2.14 or later.
-Patch1008: 1008-ftrace-initialize-modname-and-offset-in-print_rec.patch
-# Add __u128 to tools/include/linux/types.h so kernel host-tool builds
-# work with kernel-headers >= 7.3 on aarch64 hosts.
-Patch1009: 1009-tools-linux-types.h-Add-128-bit-integer-types-for-ar.patch
 
 BuildRequires: bc
 BuildRequires: elfutils-devel
@@ -446,6 +440,7 @@ install -p -m 0644 %{S:302} %{buildroot}%{_cross_bootconfigdir}/06-module-integr
 %{_cross_kmoddir}/kernel/arch/x86/crypto/camellia-x86_64.%{_ko}
 %{_cross_kmoddir}/kernel/arch/x86/crypto/cast5-avx-x86_64.%{_ko}
 %{_cross_kmoddir}/kernel/arch/x86/crypto/cast6-avx-x86_64.%{_ko}
+%{_cross_kmoddir}/kernel/arch/x86/crypto/ghash-clmulni-intel.%{_ko}
 %{_cross_kmoddir}/kernel/arch/x86/crypto/serpent-avx2.%{_ko}
 %{_cross_kmoddir}/kernel/arch/x86/crypto/serpent-avx-x86_64.%{_ko}
 %{_cross_kmoddir}/kernel/arch/x86/crypto/serpent-sse2-x86_64.%{_ko}
@@ -458,11 +453,14 @@ install -p -m 0644 %{S:302} %{buildroot}%{_cross_bootconfigdir}/06-module-integr
 %{_cross_kmoddir}/kernel/arch/x86/platform/intel/iosf_mbi.%{_ko}
 %endif
 %if "%{_cross_arch}" == "aarch64"
+%{_cross_kmoddir}/kernel/arch/arm64/crypto/aes-arm64.%{_ko}
 %{_cross_kmoddir}/kernel/arch/arm64/crypto/aes-ce-blk.%{_ko}
 %{_cross_kmoddir}/kernel/arch/arm64/crypto/aes-ce-ccm.%{_ko}
+%{_cross_kmoddir}/kernel/arch/arm64/crypto/aes-ce-cipher.%{_ko}
 %{_cross_kmoddir}/kernel/arch/arm64/crypto/aes-neon-blk.%{_ko}
 %{_cross_kmoddir}/kernel/arch/arm64/crypto/aes-neon-bs.%{_ko}
 %{_cross_kmoddir}/kernel/arch/arm64/crypto/ghash-ce.%{_ko}
+%{_cross_kmoddir}/kernel/arch/arm64/crypto/sha3-ce.%{_ko}
 %{_cross_kmoddir}/kernel/arch/arm64/crypto/sm4-ce-cipher.%{_ko}
 %endif
 %{_cross_kmoddir}/kernel/crypto/algif_aead.%{_ko}
@@ -920,6 +918,17 @@ install -p -m 0644 %{S:302} %{buildroot}%{_cross_bootconfigdir}/06-module-integr
 %{_cross_kmoddir}/kernel/fs/isofs/isofs.%{_ko}
 %{_cross_kmoddir}/kernel/fs/jbd2/jbd2.%{_ko}
 %{_cross_kmoddir}/kernel/fs/lockd/lockd.%{_ko}
+%{_cross_kmoddir}/kernel/fs/lustre/fid/fid.%{_ko}
+%{_cross_kmoddir}/kernel/fs/lustre/fld/fld.%{_ko}
+%{_cross_kmoddir}/kernel/fs/lustre/llite/lustre.%{_ko}
+%{_cross_kmoddir}/kernel/fs/lustre/lmv/lmv.%{_ko}
+%{_cross_kmoddir}/kernel/fs/lustre/lov/lov.%{_ko}
+%{_cross_kmoddir}/kernel/fs/lustre/mdc/mdc.%{_ko}
+%{_cross_kmoddir}/kernel/fs/lustre/mgc/mgc.%{_ko}
+%{_cross_kmoddir}/kernel/fs/lustre/obdclass/obdclass.%{_ko}
+%{_cross_kmoddir}/kernel/fs/lustre/obdecho/obdecho.%{_ko}
+%{_cross_kmoddir}/kernel/fs/lustre/osc/osc.%{_ko}
+%{_cross_kmoddir}/kernel/fs/lustre/ptlrpc/ptlrpc.%{_ko}
 %{_cross_kmoddir}/kernel/fs/mbcache.%{_ko}
 %{_cross_kmoddir}/kernel/fs/netfs/netfs.%{_ko}
 %{_cross_kmoddir}/kernel/fs/nfs/blocklayout/blocklayoutdriver.%{_ko}
@@ -997,18 +1006,12 @@ install -p -m 0644 %{S:302} %{buildroot}%{_cross_bootconfigdir}/06-module-integr
 %{_cross_kmoddir}/kernel/lib/asn1_encoder.%{_ko}
 %{_cross_kmoddir}/kernel/lib/crc/crc16.%{_ko}
 %{_cross_kmoddir}/kernel/lib/crc/crc-itu-t.%{_ko}
-%if "%{_cross_arch}" == "aarch64"
-%{_cross_kmoddir}/kernel/lib/crypto/gf128mul.%{_ko}
-%endif
 %{_cross_kmoddir}/kernel/lib/crypto/libarc4.%{_ko}
 %{_cross_kmoddir}/kernel/lib/crypto/libblake2b.%{_ko}
 %{_cross_kmoddir}/kernel/lib/crypto/libchacha20poly1305.%{_ko}
 %{_cross_kmoddir}/kernel/lib/crypto/libchacha.%{_ko}
 %{_cross_kmoddir}/kernel/lib/crypto/libcurve25519.%{_ko}
 %{_cross_kmoddir}/kernel/lib/crypto/libdes.%{_ko}
-%if "%{_cross_arch}" == "aarch64"
-%{_cross_kmoddir}/kernel/lib/crypto/libgf128hash.%{_ko}
-%endif
 %{_cross_kmoddir}/kernel/lib/crypto/libpoly1305.%{_ko}
 %{_cross_kmoddir}/kernel/lib/lru_cache.%{_ko}
 %{_cross_kmoddir}/kernel/lib/lz4/lz4hc_compress.%{_ko}
@@ -1143,6 +1146,12 @@ install -p -m 0644 %{S:302} %{buildroot}%{_cross_bootconfigdir}/06-module-integr
 %{_cross_kmoddir}/kernel/net/ipv6/xfrm6_tunnel.%{_ko}
 %{_cross_kmoddir}/kernel/net/key/af_key.%{_ko}
 %{_cross_kmoddir}/kernel/net/llc/llc.%{_ko}
+%{_cross_kmoddir}/kernel/net/lnet/libcfs/libcfs/libcfs.%{_ko}
+%{_cross_kmoddir}/kernel/net/lnet/lnet/klnds/efalnd/kefalnd.%{_ko}
+%{_cross_kmoddir}/kernel/net/lnet/lnet/klnds/o2iblnd/ko2iblnd.%{_ko}
+%{_cross_kmoddir}/kernel/net/lnet/lnet/klnds/socklnd/ksocklnd.%{_ko}
+%{_cross_kmoddir}/kernel/net/lnet/lnet/lnet/lnet.%{_ko}
+%{_cross_kmoddir}/kernel/net/lnet/lnet/selftest/lnet_selftest.%{_ko}
 %{_cross_kmoddir}/kernel/net/mpls/mpls_gso.%{_ko}
 %{_cross_kmoddir}/kernel/net/mpls/mpls_iptunnel.%{_ko}
 %{_cross_kmoddir}/kernel/net/mpls/mpls_router.%{_ko}
@@ -1310,9 +1319,6 @@ install -p -m 0644 %{S:302} %{buildroot}%{_cross_bootconfigdir}/06-module-integr
 %{_cross_kmoddir}/kernel/net/netlink/netlink_diag.%{_ko}
 %{_cross_kmoddir}/kernel/net/nsh/nsh.%{_ko}
 %{_cross_kmoddir}/kernel/net/openvswitch/openvswitch.%{_ko}
-%{_cross_kmoddir}/kernel/net/openvswitch/vport-geneve.%{_ko}
-%{_cross_kmoddir}/kernel/net/openvswitch/vport-gre.%{_ko}
-%{_cross_kmoddir}/kernel/net/openvswitch/vport-vxlan.%{_ko}
 %{_cross_kmoddir}/kernel/net/packet/af_packet_diag.%{_ko}
 %{_cross_kmoddir}/kernel/net/psample/psample.%{_ko}
 %{_cross_kmoddir}/kernel/net/sched/act_bpf.%{_ko}

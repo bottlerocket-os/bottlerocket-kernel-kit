@@ -1,6 +1,6 @@
 # kernel-next
 
-This package contains the Bottlerocket Linux kernel built from the Amazon Linux 2027 `kernel7.2` SRPM.
+This package contains the Bottlerocket Linux kernel built from the Amazon Linux 2027 `kernel7.3` SRPM.
 This kernel is not an LTS kernel. Stability for this kernel is not guaranteed.
 The `-next` in the package name means that the package follows upstream minor updates, for example from 7.2 to 7.3.
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-series=kernel7.2
+series=kernel7.3
 # shellcheck disable=SC2016
 cmd='
 set -e

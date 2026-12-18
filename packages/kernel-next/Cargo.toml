@@ -14,8 +14,8 @@ path = "../packages.rs"
 
 [[package.metadata.build-package.external-files]]
 # Use latest-kernel-srpm-url.sh to get this.
-url = "https://cdn-al2027.amazonlinux.com/blobstore/ac703f4a3960f4ec0af0d0b453da6bc8cf278c42cb9d514362c3fdc42196cc1a/kernel7.2-7.2.13-18.154.amzn2027.src.rpm"
-sha512 = "12e69ca74ebd3115f23e55d6d2596b80cf65861f0796b95f74b6e4c57fb4be539f8f5e1d6867e22bc3122ad6de6624db6c0debb3f728b3ce8bc9844f1f7e8269"
+url = "https://cdn-al2027.amazonlinux.com/blobstore/89f3d7eede67bb64c88488f2445770547ac4d508cd9f6af3ef9f566bca11b589/kernel7.3-7.3.5-22.176.amzn2027.src.rpm"
+sha512 = "83dc5639cdd947a9d54789a52c630aa95cd69f5288394f2541fc4c975e5e5b4c0a7fa3f0f483af441e4614e29697ef43343f00a6102a84ea1f41c2254a270419"
 force-upstream = true
 
 # This kernel builds no Neuron drivers, because the target instances
