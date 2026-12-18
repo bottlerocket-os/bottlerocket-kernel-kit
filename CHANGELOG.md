@@ -1,3 +1,11 @@
+# v9.9.1 (2026-12-18)
+
+## OS Changes
+
+* Backport patch for CVE-2026-145930 in kernel 6.1, 6.12 and 6.18 ([#674])
+
+[#674]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/674
+
 # v9.9.0 (2026-12-14)
 
 ## OS Changes
