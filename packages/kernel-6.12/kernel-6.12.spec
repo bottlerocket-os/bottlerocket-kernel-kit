@@ -78,6 +78,8 @@ Patch1008: 1008-Revert-selinux-recheck-intermediate-backing-files-on.patch
 Patch1009: 1009-Revert-selinux-preserve-user-SID-across-nested-backi.patch
 Patch1010: 1010-Revert-selinux-fix-incorrect-execmem-checks-on-overl.patch
 Patch1011: 1011-Revert-selinux-fix-overlayfs-mmap-and-mprotect-acces.patch
+# Backport patch to fix TLS copy cursor before cloning plaintext
+Patch1012: 1012-tls-set-the-copy-cursor-before-cloning-plaintext.patch
 
 BuildRequires: bc
 BuildRequires: elfutils-devel
