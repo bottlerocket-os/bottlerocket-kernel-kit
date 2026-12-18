@@ -16,7 +16,7 @@ Summary: The Linux kernel
 License: GPL-2.0 WITH Linux-syscall-note
 URL: https://www.kernel.org/
 # Use latest-kernel-srpm-url.sh to get this.
-Source0: https://cdn.amazonlinux.com/al2023/blobstore/19eb158edf543536a18bc92ec736268d79a849c8dea5273554e21678dbefcb4b/kernel6.18-6.18.65-133.195.amzn2023.src.rpm
+Source0: https://cdn.amazonlinux.com/al2023/blobstore/2d90bcd67cc6f600397d7df7b10afa96418f6f9ae97b3d24be70a36ba1d9a8aa/kernel6.18-6.18.65-135.195.amzn2023.src.rpm
 Source1: gpgkey-B21C50FA44A99720EAA72F7FE951904AD832C631.asc
 
 # Fully generated kernel configurations used for validation.
@@ -86,8 +86,6 @@ Patch1005: 1005-drm-simpledrm-Select-prerequisites-for-gpu-drivers.patch
 Patch1006: 1006-Revert-selinux-recheck-intermediate-backing-files-on-mprotect.patch
 Patch1007: 1007-Revert-selinux-preserve-user-SID-across-nested-backing.patch
 Patch1008: 1008-Revert-selinux-fix-overlayfs-mmap-and-mprotect-acces.patch
-# Backport patch to fix TLS copy cursor before cloning plaintext
-Patch1009: 1009-tls-set-the-copy-cursor-before-cloning-plaintext.patch
 
 BuildRequires: bc
 BuildRequires: elfutils-devel
