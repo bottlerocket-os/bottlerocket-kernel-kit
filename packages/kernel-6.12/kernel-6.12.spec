@@ -12,7 +12,7 @@ Summary: The Linux kernel
 License: GPL-2.0 WITH Linux-syscall-note
 URL: https://www.kernel.org/
 # Use latest-kernel-srpm-url.sh to get this.
-Source0: https://cdn.amazonlinux.com/al2023/blobstore/d077599a1faf5864cccb042d302efc054498d8d1d29915600800848da647c0ac/kernel6.12-6.12.120-145.219.amzn2023.src.rpm
+Source0: https://cdn.amazonlinux.com/al2023/blobstore/2e241ae3bb57a5635af3a81bcb1bfb2a03a8b33e6d7eb381fec8649607ec1cf1/kernel6.12-6.12.120-145.220.amzn2023.src.rpm
 Source1: gpgkey-B21C50FA44A99720EAA72F7FE951904AD832C631.asc
 
 # Custom Bottlerocket kernel configurations.
@@ -78,8 +78,6 @@ Patch1008: 1008-Revert-selinux-recheck-intermediate-backing-files-on.patch
 Patch1009: 1009-Revert-selinux-preserve-user-SID-across-nested-backi.patch
 Patch1010: 1010-Revert-selinux-fix-incorrect-execmem-checks-on-overl.patch
 Patch1011: 1011-Revert-selinux-fix-overlayfs-mmap-and-mprotect-acces.patch
-# Backport patch to fix TLS copy cursor before cloning plaintext
-Patch1012: 1012-tls-set-the-copy-cursor-before-cloning-plaintext.patch
 
 BuildRequires: bc
 BuildRequires: elfutils-devel
