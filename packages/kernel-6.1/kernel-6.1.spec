@@ -62,6 +62,8 @@ Patch1005: 1005-Revert-Revert-drm-fb_helper-improve-CONFIG_FB-depend.patch
 Patch1006: 1006-strscpy-write-destination-buffer-only-once.patch
 # Backport patch to disable LZ4 rolling decompression for EROFS
 Patch1008: 1008-erofs-disable-LZ4-rolling-decompression-for-now.patch
+# Backport patch to fix TLS copy cursor before cloning plaintext
+Patch1009: 1009-tls-set-the-copy-cursor-before-cloning-plaintext.patch
 
 BuildRequires: bc
 BuildRequires: elfutils-devel
