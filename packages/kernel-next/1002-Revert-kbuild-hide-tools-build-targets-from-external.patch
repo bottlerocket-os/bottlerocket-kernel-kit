@@ -14,16 +14,18 @@ Signed-off-by: Arnaldo Garcia Rincon <agarrcia@amazon.com>
 Signed-off-by: Piyush Jena <jepiyush@amazon.com>
 [jpculp: adjust context for 6.18.20]
 Signed-off-by: Patrick J.P. Culp <jpculp@amazon.com>
+[vighmah: adjust context for 7.3.5]
+Signed-off-by: Vighnesh Maheshwari <vighmah@amazon.com>
 ---
  Makefile | 17 +++++++++--------
  1 file changed, 9 insertions(+), 8 deletions(-)
 
 diff --git a/Makefile b/Makefile
-index a4847a1..5ad4dd9 100644
+index e184e55..989361e 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -2,14 +2,6 @@ ifneq ($(wildcard $(objtool_O)),)
- 	$(Q)$(MAKE) -sC $(abs_srctree)/tools/objtool O=$(objtool_O) srctree=$(abs_srctree) $(patsubst objtool_%,%,$@)
+@@ -1727,14 +1727,6 @@ ifneq ($(wildcard $(bootconfig_O)),)
+ 	$(Q)$(MAKE) -sC $(srctree)/tools/bootconfig O=$(bootconfig_O) clean
  endif
  
 -tools/: FORCE
@@ -37,7 +39,7 @@ index a4847a1..5ad4dd9 100644
  # ---------------------------------------------------------------------------
  # Kernel selftest
  
-@@ -19,6 +11,15 @@ kernelversion:
+@@ -2497,6 +2489,15 @@ kernelversion:
  image_name:
  	@echo $(KBUILD_IMAGE)
  
