@@ -86,6 +86,8 @@ Patch1005: 1005-drm-simpledrm-Select-prerequisites-for-gpu-drivers.patch
 Patch1006: 1006-Revert-selinux-recheck-intermediate-backing-files-on-mprotect.patch
 Patch1007: 1007-Revert-selinux-preserve-user-SID-across-nested-backing.patch
 Patch1008: 1008-Revert-selinux-fix-overlayfs-mmap-and-mprotect-acces.patch
+# Backport patch to fix TLS copy cursor before cloning plaintext
+Patch1009: 1009-tls-set-the-copy-cursor-before-cloning-plaintext.patch
 
 BuildRequires: bc
 BuildRequires: elfutils-devel
