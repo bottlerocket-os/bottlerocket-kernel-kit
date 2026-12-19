@@ -52,9 +52,9 @@ Patch1005: 1005-drm-simpledrm-Select-prerequisites-for-gpu-drivers.patch
 Patch1006: 1006-Revert-selinux-recheck-intermediate-backing-files-on-mprotect.patch
 Patch1007: 1007-Revert-selinux-preserve-user-SID-across-nested-backing.patch
 Patch1008: 1008-Revert-selinux-fix-overlayfs-mmap-and-mprotect-acces.patch
-# Allow setting ACLs on overlayfs files whose lower layer has no ->set_acl(),
+# Fix ACL changes on overlayfs files whose lower layer can't write ACLs,
 # such as erofs container image layers.
-Patch1009: 1009-ovl-don-t-require-set_acl-on-the-lower-inode.patch
+Patch1009: 1009-ovl-fix-ACL-changes-on-files-from-lower-fs-that-can-t-write-ACLs.patch
 
 BuildRequires: bc
 BuildRequires: elfutils-devel
