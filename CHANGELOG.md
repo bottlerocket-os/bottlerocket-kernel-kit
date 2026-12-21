@@ -1,3 +1,18 @@
+# v9.9.2 (2026-12-21)
+
+## OS Changes
+
+* Update kernel from 6.1.193-244.421 to 6.1.193-244.422 ([#677])
+* Update kernel from 6.12.120-145.219 to 6.12.120-145.220 ([#676])
+* Update kernel from 6.18.65-133.195 to 6.18.65-135.196 ([#681])
+* Update kernel-next from 7.2.13-18.154 to 7.3.5-22.176 ([#673])
+* Patch for CVE-2026-145930 in microvm kernel 6.18 ([#681])
+
+[#673]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/673
+[#676]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/676
+[#677]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/677
+[#681]: https://github.com/bottlerocket-os/bottlerocket-kernel-kit/pull/681
+
 # v9.9.1 (2026-12-18)
 
 ## OS Changes
