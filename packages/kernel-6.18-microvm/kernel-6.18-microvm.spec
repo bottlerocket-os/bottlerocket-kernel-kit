@@ -15,7 +15,7 @@ License: GPL-2.0 WITH Linux-syscall-note
 URL: https://www.kernel.org/
 # Keep this in sync with packages/kernel-6.18 so both kernels are built from the
 # same source. Use that package's latest-kernel-srpm-url.sh to get this.
-Source0: https://cdn.amazonlinux.com/al2023/blobstore/19eb158edf543536a18bc92ec736268d79a849c8dea5273554e21678dbefcb4b/kernel6.18-6.18.65-133.195.amzn2023.src.rpm
+Source0: https://cdn.amazonlinux.com/al2023/blobstore/e67ec215d03cace7a080d166ba38a8f358aee60d7dddc122ee92c77b5253dadd/kernel6.18-6.18.65-135.196.amzn2023.src.rpm
 Source1: gpgkey-B21C50FA44A99720EAA72F7FE951904AD832C631.asc
 
 # Overrides that make this kernel bootable as a microvm guest.
