@@ -1,0 +1,27 @@
+[advisory]
+id = "BRSA-peljhomvyidp"
+title = "kernel CVE-2026-145930"
+cve = "CVE-2026-145930"
+severity = "high"
+description = "A flaw was found in the Linux kernel's TLS implementation (kTLS) which can lead to privilege escalation and, in some container setups, escape to the host."
+
+[[advisory.products]]
+package-name = "kernel-6.1"
+patched-version = "6.1.193"
+patched-epoch = "0"
+
+[[advisory.products]]
+package-name = "kernel-6.12"
+patched-version = "6.12.120"
+patched-epoch = "0"
+
+[[advisory.products]]
+package-name = "kernel-6.18"
+patched-version = "6.18.65"
+patched-epoch = "0"
+
+[updateinfo]
+author = "jpculp"
+issue-date = 2026-12-22T23:22:49Z
+arches = ["x86_64", "aarch64"]
+version = "9.9.1"
