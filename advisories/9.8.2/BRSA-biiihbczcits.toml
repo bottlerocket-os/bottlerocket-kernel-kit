@@ -1,0 +1,48 @@
+[advisory]
+id = "BRSA-biiihbczcits"
+title = "kmod-nvidia CVE-2026-65152"
+cve = "CVE-2026-65152"
+severity = "high"
+description = "An incorrect authorization flaw has been found in the NVIDIA GPU Display Driver for Linux. Unprivileged code running in a container with access to the host NVIDIA driver could modify read-only memory shared with the host, which can lead to code execution outside the container and escalation of privileges."
+
+[[advisory.products]]
+package-name = "kmod-6.1-nvidia-r580"
+patched-version = "580.196.11"
+patched-epoch = "1"
+
+[[advisory.products]]
+package-name = "kmod-6.12-nvidia-r580"
+patched-version = "580.196.11"
+patched-epoch = "1"
+
+[[advisory.products]]
+package-name = "kmod-6.18-nvidia-r580"
+patched-version = "580.196.11"
+patched-epoch = "1"
+
+[[advisory.products]]
+package-name = "kmod-6.1-nvidia-r595"
+patched-version = "595.112.13"
+patched-epoch = "1"
+
+[[advisory.products]]
+package-name = "kmod-6.12-nvidia-r595"
+patched-version = "595.112.13"
+patched-epoch = "1"
+
+[[advisory.products]]
+package-name = "kmod-6.18-nvidia-r595"
+patched-version = "595.112.13"
+patched-epoch = "1"
+
+[[advisory.products]]
+package-name = "kmod-next-nvidia-r620"
+patched-version = "620.70.10"
+patched-epoch = "0"
+
+[updateinfo]
+author = "vighmah"
+issue-date = 2026-12-03T21:07:04Z
+arches = ["x86_64", "aarch64"]
+version = "9.8.2"
+
