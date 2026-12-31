@@ -93,9 +93,7 @@ Requires: (%{name}-bootconfig-metal if %{_cross_os}variant-platform(metal))
 Requires: (%{name}-modules-metal if %{_cross_os}variant-platform(metal))
 
 # Pull in neuron drivers.
-%if "%{_cross_arch}" == "x86_64"
 Requires: (%{name}-modules-neuron if (%{_cross_os}variant-platform(aws) without (%{_cross_os}variant-flavor(nvidia) or %{_cross_os}variant-flavor(nvidia-fips))))
-%endif
 
 Requires: %{_cross_os}kmod-6.1-efa
 
@@ -173,7 +171,6 @@ Summary: Modules for the Linux kernel on bare metal
 %description modules-metal
 %{summary}.
 
-%if "%{_cross_arch}" == "x86_64"
 %package modules-neuron
 Summary: Modules for the Linux kernel with Neuron hardware
 Requires: %{name}
@@ -189,7 +186,6 @@ Provides: %{_cross_os}kmod-6.1-neuron
 
 %description modules-neuron
 %{summary}.
-%endif
 
 %package headers
 Summary: Header files for the Linux kernel for use by glibc
@@ -278,6 +274,7 @@ rm -rf "${PWD}/rpmdb"
 rpm2cpio %{S:2} | cpio -idmu './usr/src/aws-neuronx-*'
 find usr/src/ -mindepth 1 -maxdepth 1 -type d -exec mv {} neuron_2_24 \;
 rm -r usr
+%endif
 
 # latest neuron driver
 rpmkeys --import %{S:4} --dbpath "${PWD}/rpmdb"
@@ -286,7 +283,6 @@ rm -rf "${PWD}/rpmdb"
 rpm2cpio %{S:3} | cpio -idmu './usr/src/aws-neuronx-*'
 find usr/src/ -mindepth 1 -maxdepth 1 -type d -exec mv {} neuron_latest \;
 rm -r usr
-%endif
 
 %global kmake %{shrink: \
 make -s \
@@ -303,22 +299,22 @@ make -s \
 %kmake %{?_smp_mflags} %{_cross_kimage}
 %kmake %{?_smp_mflags} modules
 
+%kmake %{?_smp_mflags} M=%{_builddir}/neuron_latest
 %if "%{_cross_arch}" == "x86_64"
 %kmake %{?_smp_mflags} M=%{_builddir}/neuron_2_24
-%kmake %{?_smp_mflags} M=%{_builddir}/neuron_latest
 %endif
 
 %install
 %kmake %{?_smp_mflags} headers_install
 %kmake %{?_smp_mflags} modules_install
 
+install -d %{buildroot}%{_cross_libexecdir}/neuron/neuron_latest/
+%kmake %{?_smp_mflags} INSTALL_MOD_DIR=neuron_latest M=%{_builddir}/neuron_latest modules_install
+mv %{buildroot}%{_cross_kmoddir}/neuron_latest/neuron.ko.gz %{buildroot}%{_cross_libexecdir}/neuron/neuron_latest/
 %if "%{_cross_arch}" == "x86_64"
 install -d %{buildroot}%{_cross_libexecdir}/neuron/neuron_2_24/
-install -d %{buildroot}%{_cross_libexecdir}/neuron/neuron_latest/
 %kmake %{?_smp_mflags} INSTALL_MOD_DIR=neuron_2_24 M=%{_builddir}/neuron_2_24 modules_install
-%kmake %{?_smp_mflags} INSTALL_MOD_DIR=neuron_latest M=%{_builddir}/neuron_latest modules_install
 mv %{buildroot}%{_cross_kmoddir}/neuron_2_24/neuron.ko.gz %{buildroot}%{_cross_libexecdir}/neuron/neuron_2_24/
-mv %{buildroot}%{_cross_kmoddir}/neuron_latest/neuron.ko.gz %{buildroot}%{_cross_libexecdir}/neuron/neuron_latest/
 %endif
 
 install -d %{buildroot}/boot
@@ -462,23 +458,30 @@ mkdir -p %{buildroot}%{_cross_unitdir}/"${LOWERPATH}.mount.d"
 sed -e 's|PREFIX|%{_cross_prefix}|g' %{S:210} \
   > %{buildroot}%{_cross_unitdir}/"${LOWERPATH}.mount.d"/no-squashfs.conf
 
-%if "%{_cross_arch}" == "x86_64"
 # Add Neuron-related configuration files to load the module when the hardware is present.
 install -d 0644 %{buildroot}%{_cross_tmpfilesdir}
 sed \
   -e "s|__KERNEL_VERSION__|%{version}|" \
-  -e "s|__PREFIX__|%{_cross_prefix}|" %{S:220} > neuron.conf
+  -e "s|__PREFIX__|%{_cross_prefix}|" \
+%if "%{_cross_arch}" != "x86_64"
+  -e '/neuron-inf1/d' \
+%endif
+  %{S:220} > neuron.conf
 install -p -m 0644 neuron.conf %{buildroot}%{_cross_tmpfilesdir}/
 install -d 0644 %{buildroot}%{_cross_factorydir}%{_cross_sysconfdir}/drivers
+%if "%{_cross_arch}" == "x86_64"
 # inf1
 sed -e 's|__NEURON_MODULES__|%{_cross_libexecdir}/neuron|' %{S:221} > \
   neuron-inf1.toml
 install -m 0644 neuron-inf1.toml %{buildroot}%{_cross_factorydir}%{_cross_sysconfdir}/drivers
+%endif
 # latest
 sed -e 's|__NEURON_MODULES__|%{_cross_libexecdir}/neuron|' %{S:222} > \
   neuron-latest.toml
 install -m 0644 neuron-latest.toml %{buildroot}%{_cross_factorydir}%{_cross_sysconfdir}/drivers
-install -p -m 0644 %{S:223} %{S:224} %{buildroot}%{_cross_unitdir}
+install -p -m 0644 %{S:224} %{buildroot}%{_cross_unitdir}
+%if "%{_cross_arch}" == "x86_64"
+install -p -m 0644 %{S:223} %{buildroot}%{_cross_unitdir}
 %endif
 
 # Install platform-specific bootconfig snippets.
@@ -1572,15 +1575,15 @@ install -p -m 0644 %{S:302} %{buildroot}%{_cross_bootconfigdir}/05-metal.conf
 %{_cross_kmoddir}/kernel/drivers/scsi/snic/snic.ko.gz
 %exclude %{_cross_kmoddir}/kernel/drivers/amazon/net/efa/efa.ko.*
 
-%if "%{_cross_arch}" == "x86_64"
 %files modules-neuron
-%{_cross_libexecdir}/neuron/neuron_2_24/neuron.ko.gz
 %{_cross_libexecdir}/neuron/neuron_latest/neuron.ko.gz
 %{_cross_tmpfilesdir}/neuron.conf
-%{_cross_unitdir}/load-neuron-inf1-modules.service
 %{_cross_unitdir}/load-neuron-latest-modules.service
-%{_cross_factorydir}%{_cross_sysconfdir}/drivers/neuron-inf1.toml
 %{_cross_factorydir}%{_cross_sysconfdir}/drivers/neuron-latest.toml
+%if "%{_cross_arch}" == "x86_64"
+%{_cross_libexecdir}/neuron/neuron_2_24/neuron.ko.gz
+%{_cross_unitdir}/load-neuron-inf1-modules.service
+%{_cross_factorydir}%{_cross_sysconfdir}/drivers/neuron-inf1.toml
 %endif
 
 %changelog
