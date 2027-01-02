@@ -98,20 +98,33 @@ CONFIG_BLK_DEV_NVME=m
 # CONFIG_FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER is not set
 # CONFIG_DRM_FBDEV_EMULATION is not set
 
-# No BTF/DWARF: the .BTF blob is several MiB of rodata paid by every guest and
-# nothing in the guest consumes it (the spec generates no vmlinux.h).
-# CONFIG_DEBUG_INFO_BTF is not set
+# BTF for CO-RE eBPF programs (Falco modern_ebpf, Tetragon, GuardDuty runtime
+# agent). DEBUG_INFO_BTF depends on DEBUG_INFO; the DWARF is stripped from the
+# boot image, so only the .BTF section costs guest memory.
+# CONFIG_DEBUG_INFO_NONE is not set
+CONFIG_DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT=y
+CONFIG_DEBUG_INFO_BTF=y
 # CONFIG_DEBUG_INFO_BTF_MODULES is not set
-CONFIG_DEBUG_INFO_NONE=y
 
 # No embedded .config (/proc/config.gz); the build ships /boot/config instead.
 # CONFIG_IKCONFIG is not set
 # CONFIG_IKCONFIG_PROC is not set
 
-# No function tracing / trace events: drops __mcount_loc, trace-event
-# descriptors and the ftrace text/data.
-# CONFIG_FTRACE is not set
-# CONFIG_KPROBES is not set
+# Tracing for in-guest eBPF security tools: tracefs, syscall tracepoints,
+# fentry/fexit trampolines, kprobes/uprobes. BPF_EVENTS enables the kprobe,
+# tracepoint, raw_tracepoint, perf_event and tracing BPF program types.
+CONFIG_FTRACE=y
+CONFIG_FUNCTION_TRACER=y
+CONFIG_DYNAMIC_FTRACE=y
+CONFIG_FTRACE_SYSCALLS=y
+CONFIG_KPROBES=y
+CONFIG_KPROBE_EVENTS=y
+CONFIG_UPROBE_EVENTS=y
+CONFIG_BPF_EVENTS=y
+# BPF LSM for enforcement tools (CONFIG_LSM already lists "bpf").
+CONFIG_BPF_LSM=y
+# fmod_ret on syscalls (Tetragon override actions).
+CONFIG_FUNCTION_ERROR_INJECTION=y
 # /proc/latency_stats has no guest use and it selects KALLSYMS_ALL (the full
 # data-symbol table); drop both.
 # CONFIG_LATENCYTOP is not set
